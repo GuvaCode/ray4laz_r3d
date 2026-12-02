@@ -41,15 +41,18 @@ function R3D_GetNormalTexture: TTexture2D; cdecl; external {$IFNDEF RAY_STATIC}r
 function R3D_GetBufferColor: TTexture2D; cdecl; external {$IFNDEF RAY_STATIC}r3dName{$ENDIF} name 'R3D_GetBufferColor';
 
 {*
- * @brief Retrieves the buffer containing the scene's normal data.
- *
- * This texture stores octahedral-compressed normals using two 16-bit per-channel RG components.
- *
- * @note You can find the decoding functions in 'shaders/include/math.glsl'.
- *
- * @return The normal buffer texture.
+* @brief Retrieves the buffer containing the scene's normal data.
+*
+* This texture stores octahedral-compressed normals using two 16-bit per-channel RG components.
+*
+* @note You can find the decoding functions in 'shaders/include/math.glsl'.
+* @note The texture has the size of the viewport capacity, only the part
+*       matching the last render size is valid.
+*
+* @param viewport Viewport to get the buffer from, NULL for the default one.
+* @return The normal buffer texture.
  *}
-function R3D_GetBufferNormal: TTexture2D; cdecl; external {$IFNDEF RAY_STATIC}r3dName{$ENDIF} name 'R3D_GetBufferNormal';
+function R3D_GetBufferNormal(const viewport: PR3D_Viewport): TTexture2D; cdecl; external {$IFNDEF RAY_STATIC}r3dName{$ENDIF} name 'R3D_GetBufferNormal';
 
  {*
  * @brief Retrieves the final depth buffer.
@@ -60,9 +63,13 @@ function R3D_GetBufferNormal: TTexture2D; cdecl; external {$IFNDEF RAY_STATIC}r3
  * The texture is intended for post-processing effects outside of R3D
  * that require access to linear depth information.
  *
+ * @note The texture has the size of the viewport capacity, only the part
+ *       matching the last render size is valid.
+ *
+ * @param viewport Viewport to get the buffer from, NULL for the default one.
  * @return The final depth buffer texture (R16, linear depth).
  *}
-function R3D_GetBufferDepth: TTexture2D; cdecl; external {$IFNDEF RAY_STATIC}r3dName{$ENDIF} name 'R3D_GetBufferDepth';
+function R3D_GetBufferDepth(const viewport: PR3D_Viewport): TTexture2D; cdecl; external {$IFNDEF RAY_STATIC}r3dName{$ENDIF} name 'R3D_GetBufferDepth';
 
 // ----------------------------------------
 // UTILS: Camera Matrices Retrieval Functions

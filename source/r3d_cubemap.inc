@@ -39,7 +39,6 @@ type
    *}
   TR3D_Cubemap = record
     texture: cuint32;
-    fbo: cuint32;
     size: Integer;
   end;
   PR3D_Cubemap = ^TR3D_Cubemap;

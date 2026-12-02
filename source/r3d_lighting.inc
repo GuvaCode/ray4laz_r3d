@@ -47,8 +47,8 @@ type
     handle: UInt32;           ///< Internal shadow map handle (don't touch)
     softness: Single;         ///< Softness factor for penumbra
     opacity: Single;          ///< Shadow opacity factor
-    depthBias: Single;        ///< Constant depth bias
-    slopeBias: Single;        ///< Slope-scaled depth bias
+    depthBias: Single;        ///< Constant depth bias, in world units for spot and omni lights
+    slopeBias: Single;        ///< Slope-scaled depth bias, in world units for spot and omni lights
     cullMask: TR3D_Layer;     ///< Layers considered when culling shadow casters for this map
     type_: TR3D_LightType;    ///< Light type this shadow map was allocated for
   end;

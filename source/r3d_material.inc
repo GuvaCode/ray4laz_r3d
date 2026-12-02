@@ -188,9 +188,9 @@ type
     depth: TR3D_DepthState;                   ///< Depth test configuration (default: standard)
     stencil: TR3D_StencilState;               ///< Stencil test configuration (default: disabled)
 
-    transparencyMode: TR3D_TransparencyMode;  ///< Transparency mode (default: R3D_TRANSPARENCY_OPAQUE)
+    transparencyMode: TR3D_TransparencyMode;  ///< Transparency mode (default: OPAQUE)
     billboardMode: TR3D_BillboardMode;        ///< Billboard mode (default: DISABLED)
-    blendMode: TR3D_BlendMode;                ///< Blend mode (default: R3D_BLEND_ALPHA)
+    blendMode: TR3D_BlendMode;                ///< Blend mode (default: ALPHA)
     cullMode: TR3D_CullMode;                  ///< Face culling mode (default: BACK)
 
     unlit: Boolean;                           ///< If true, material does not participate in lighting (default: false)

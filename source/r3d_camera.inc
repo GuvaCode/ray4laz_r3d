@@ -218,3 +218,7 @@ procedure R3D_ToggleCameraCullLayers(camera: PR3D_Camera; layerMask: TR3D_Layer)
  *}
 function R3D_IsCameraLayerVisible(camera: TR3D_Camera; layerMask: TR3D_Layer): Boolean; cdecl;
   external {$IFNDEF RAY_STATIC}r3dName{$ENDIF} name 'R3D_IsCameraLayerVisible';
+
+
+ function R3D_CAMERA_BASE: TR3D_Camera ;
+

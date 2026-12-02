@@ -21,7 +21,7 @@ type
 type
   PR3D_AnimationState = ^TR3D_AnimationState;
   TR3D_AnimationState = record
-    currentTime: Single;  ///< Current playback time in animation ticks.
+    currentTime: Single;  ///< Current playback time, in seconds.
     speed: Single;        ///< Playback speed; can be negative for reverse playback.
     play: Boolean;        ///< Whether the animation is currently playing.
     loop: Boolean;        ///< True to enable looping playback.
@@ -148,7 +148,7 @@ procedure R3D_RewindAnimation(player: PR3D_AnimationPlayer); cdecl;
  *
  * @param player Animation player.
  * @param animIndex Index of the animation.
- * @return Current time in animation ticks.
+ * @return Current time in seconds.
  *}
 function R3D_GetAnimationTime(player: TR3D_AnimationPlayer; animIndex: Integer): Single; cdecl;
   external {$IFNDEF RAY_STATIC}r3dName{$ENDIF} name 'R3D_GetAnimationTime';
@@ -158,7 +158,7 @@ function R3D_GetAnimationTime(player: TR3D_AnimationPlayer; animIndex: Integer):
  *
  * @param player Animation player.
  * @param animIndex Index of the animation.
- * @param time Time in animation ticks.
+ * @param time Time in seconds.
  *}
 procedure R3D_SetAnimationTime(player: PR3D_AnimationPlayer; animIndex: Integer; time: Single); cdecl;
   external {$IFNDEF RAY_STATIC}r3dName{$ENDIF} name 'R3D_SetAnimationTime';

@@ -52,6 +52,7 @@ uses
   {$I r3d_ambient_map.inc}
   {$I r3d_importer.inc}
   {$I r3d_probe.inc}
+   {$I r3d_viewport.inc}
   {$I r3d_environment.inc}
   {$I r3d_lighting.inc}
   {$I r3d_sky_shader.inc}
@@ -80,6 +81,7 @@ uses
   {$I r3d_frustum.inc}
   {$I r3d_utils.inc}
   {$I r3d_instance.inc}
+
   {$I r3d_draw.inc}
   //{$I r3d_visibility.inc}
 

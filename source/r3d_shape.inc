@@ -13,7 +13,7 @@ type
 {*
  * @brief Oriented bounding box (OBB).
  *
- * Defined by a center point, three orthogonal axes, and half-extents along each axis.
+ * Defined by a center point, three orthogonal unit axes, and half-extents along each axis.
  *}
   PR3D_OrientedBox = ^TR3D_OrientedBox;
   TR3D_OrientedBox = record
@@ -56,7 +56,17 @@ function R3D_GetBoundingBox(center, halfExtents: TVector3): TR3D_BoundingBox; cd
   external {$IFNDEF RAY_STATIC}r3dName{$ENDIF} name 'R3D_GetBoundingBox';
 
 {*
- * @brief Compute an oriented bounding box from an AABB and transform.
+ * @brief Compute the axis-aligned bounding box of a transformed AABB.
+ *
+ * The result fully contains the transformed box but may be larger.
+ *}
+function R3D_TransformBoundingBox(aabb: TR3D_BoundingBox; transform: TMatrix): TR3D_BoundingBox; cdecl;
+  external {$IFNDEF RAY_STATIC}r3dName{$ENDIF} name 'R3D_TransformBoundingBox';
+
+{*
+ * @brief Compute an oriented bounding box from a transformed AABB.
+ *
+ * The axes are normalized and the scale is applied to the half-extents.
  *}
 function R3D_GetOrientedBox(aabb: TR3D_BoundingBox; transform: TMatrix): TR3D_OrientedBox; cdecl;
   external {$IFNDEF RAY_STATIC}r3dName{$ENDIF} name 'R3D_GetOrientedBox';
